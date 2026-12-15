@@ -19,3 +19,33 @@ jobs:
           rustup target add wasm32-unknown-unknown
       - name: Build, replay transfers, verify proofs and audit dependencies
         run: sh scripts/check.sh
+      - name: Compare single and four-worker execution
+        run: |
+          node scripts/evidence.cjs
+          mkdir evidence
+          cp runtime/epoch-runtime replay.json runtime/tasks.json runtime/Cargo.lock evidence/
+          git rev-parse HEAD > evidence/commit.txt
+          rustc -Vv > evidence/compiler.txt
+          (cd evidence && sha256sum epoch-runtime replay.json tasks.json Cargo.lock commit.txt compiler.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: replay-linux-x64
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  attest:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: replay-linux-x64
+          path: evidence
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-path: 'evidence/*'

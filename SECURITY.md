@@ -18,3 +18,9 @@ The server holds no buyer private key. In [the payout builder](market.cjs), feeP
 [Session bootstrap](session.cjs) issues a Secure, HttpOnly, SameSite=Strict cookie. The [API](api/backend.js) requires a matching HTTPS origin and a custom client header. The header is an anti-CSRF control, not a secret. A returning browser can migrate its previous room capability once. The browser discards its old stored copy after a successful room request. Migration does not revoke previously copied credentials. Clearing cookies can lose access to that room. Script injection could still initiate actions in an active session.
 
 [RPC configuration](rpc.cjs) fixes the Helius mainnet origin and requires a server-only API key. An upstream response is still a trust assumption.
+
+## Payout recovery
+
+[The room handler](cloud.cjs) loads private Blob data into a request-local SQLite ledger. It saves the signed wire and pending signature using a conditional write before sending the transaction. A conflicting write forces a fresh read. The next status check reconciles the stored signature against Solana and persists any finalized result. Availability and retention depend on the configured Blob store.
+
+[The payment test](test/payment.test.cjs) uses an in-memory substitute for Blob and mocked RPC responses. It exercises a failed write, a lost submission response, duplicate rejection, and recovery using a new ledger instance. This checks application ordering and does not measure provider durability. Back up the store and restrict access to pending transaction data.

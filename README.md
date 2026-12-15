@@ -12,6 +12,20 @@ The [verification workflow](.github/workflows/verify.yml) builds the native runt
 
 The [room tests](test/session.test.cjs) check origin enforcement, credential migration and rejection of forged worker output. The [RPC tests](test/rpc.test.cjs) cover missing configuration and endpoint integrity. See [security boundaries](SECURITY.md) before using real funds.
 
+## Verify the Rust worker
+
+The [Rust source](runtime/src/main.rs) is compiled from the [locked dependency graph](runtime/Cargo.lock) on Ubuntu. The [workflow](.github/workflows/verify.yml) runs the tests against that exact executable. The [evidence script](scripts/evidence.cjs) then compares the transaction signatures, post-balances, fees and compute units from one and four workers.
+
+Download the **replay-linux-x64** artifact from a successful main-branch push in [Actions](https://github.com/epochmachine/epoch-machine-core/actions/workflows/verify.yml). Unzip it and run these checks from the extracted directory with GitHub CLI and GNU coreutils.
+
+```sh
+gh attestation verify SHA256SUMS --repo epochmachine/epoch-machine-core --source-ref refs/heads/main
+sha256sum -c SHA256SUMS
+cat commit.txt
+```
+
+Check the attested source revision against the commit you intend to inspect. The artifact is a Linux test build retained for 30 days. The attestation identifies its origin. It does not certify deployment equivalence or independent security review. To compare locally, run `node scripts/evidence.cjs` after the build and compare the resulting replay.json with the artifact. Timing fields are deliberately excluded.
+
 ## Follow one transaction
 
 1. Inspect the first entry in [the eight recorded transfers](runtime/tasks.json). It includes the slot, transaction index, signature, wire bytes and account balances in lamports.
