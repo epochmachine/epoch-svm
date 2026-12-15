@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Epoch Machine · Join a worker</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <strong>Epoch Machine</strong><span class="mono">WORKER / WASM</span>
+  </header>
+  <main id="app">
+    <small><b></b> BROWSER NETWORK</small>
+    <h2>Share one CPU thread.</h2>
+    <section class="panel">
+      <h3 id="identity">Ready to connect</h3>
+      <p class="hint">
+        Run 16-bit reversible circuits in this tab. Each task takes a seed and
+        an input range and returns the computed states and timing. Keep this
+        page open. Stop anytime.
+      </p>
+      <div id="workerTerms">
+        <label
+          >Participation
+          <select id="mode">
+            <option value="free">Volunteer</option>
+            <option value="paid">Paid · SOL</option>
+          </select></label
+        >
+        <div id="rates" hidden>
+          <p>
+            Set your price per 256 verified inputs. Your address is visible to
+            the coordinator. The buyer pays after verification. Payment is
+            voluntary and funds are not held in escrow.
+          </p>
+          <label
+            >Public Solana payout address<br /><input
+              autocomplete="off"
+              id="address"
+              placeholder="Funded SOL wallet · public address only"
+          /></label>
+          <p>
+            <label
+              >Lamports per task
+              <input
+                id="rate"
+                type="number"
+                min="1"
+                max="10000000"
+                value="10000"
+            /></label>
+            <span id="rateSol">0.00001 SOL</span>
+          </p>
+        </div>
+      </div>
+      <p id="earnings"></p>
+      <button class="primary" id="join">Start worker</button>
+      <p id="running" role="status">Paused</p>
+    </section>
+  </main>
+  <script src="/room.js"></script>
+  <script src="/join.js"></script>
+</html>

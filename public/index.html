@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Epoch Machine · Reversible Computing</title
+  ><link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjMTkxYTE3Ij48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjE0IiBmaWxsPSIjZjdmN2YyIi8+PHBhdGggZD0iTTUwIDJMOTQgMjZMNTAgNTBMNiAyNloiLz48cGF0aCBkPSJNNiAzNkw0NSA1N1Y3MUw2IDUwWk02IDU5TDQ1IDgwVjk1TDYgNzRaTTU0IDU4TDk0IDM2Vjc0TDgwIDgyVjU5TDY4IDY2Vjg5TDU0IDk2WiIvPjxwYXRoIGZpbGw9IiNmYTUzMTYiIGQ9Ik0yNCAyNkw1MCAxMkw3NiAyNkw2MyAzM0w1MCAyNkwzNyAzM1oiLz48L3N2Zz4="
+  /><link rel="stylesheet" href="style.css" />
+  <header>
+    <a href="#" class="brand"
+      ><svg
+        width="36"
+        height="36"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 100 100"
+        fill="#191a17"
+      >
+        <path d="M50 2L94 26L50 50L6 26Z" />
+        <path
+          d="M6 36L45 57V71L6 50ZM6 59L45 80V95L6 74ZM54 58L94 36V74L80 82V59L68 66V89L54 96Z"
+        />
+        <path fill="#fa5316" d="M24 26L50 12L76 26L63 33L50 26L37 33Z" /></svg
+      >Epoch <span>Machine</span></a
+    >
+    <nav>
+      <a href="#machine">Time Machine</a><a href="#circuit">Circuit Lab</a
+      ><a href="#branches">Timelines</a><a href="#proof">Receipts</a
+      ><a href="#labs">Compute Labs</a><a href="#explore">Solana Explorer</a>
+    </nav>
+    <div class="epoch-actions">
+      <a
+        href="https://x.com/epochmachine"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Epoch Machine on X"
+        title="@epochmachine"
+        ><svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="currentColor"
+        >
+          <path
+            d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.4-7-6.1 7H1.7l7.8-8.9L1 2h7.1l4.9 6.5L18.9 2Zm-1.1 18h1.9L7.1 3.9h-2L17.8 20Z"
+          /></svg></a
+      ><button id="open">Run SVM</button>
+    </div>
+  </header>
+  <main id="home">
+    <section id="hero">
+      <div class="figure">
+        <svg
+          viewBox="0 0 700 570"
+          id="art"
+          role="img"
+          aria-label="Exploded view of the reversible processor"
+        ></svg>
+      </div>
+      <div id="intro">
+        <small><b></b> REVERSIBLE COMPUTING &nbsp; / &nbsp; SOLANA</small>
+        <h1>Compute forward.<br />Execute in reverse<span>.</span></h1>
+        <p>
+          Run 10,000 reversible gates, rewind to the original input and fork a
+          new execution path. Anchor the trace digest on Solana.
+        </p>
+        <div class="row">
+          <a class="primary" href="#machine">Open time machine</a
+          ><button id="demo"><i data-i="reverse"></i> Rewind demo</button>
+        </div>
+        <div class="quick">
+          <a href="#circuit">Build a circuit</a
+          ><a href="#slot">Execute mainnet transfers</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <main id="app" hidden></main>
+  <section id="deck">
+    <div id="decklink">
+      <a href="#machine">Reversible compute demo · Open machine</a>
+    </div>
+    <div class="status">
+      <span id="direction"></span><span id="count"></span>
+    </div>
+    <div class="scrub">
+      <canvas id="wave"></canvas
+      ><input
+        type="range"
+        min="0"
+        max="10000"
+        id="seek"
+        aria-label="Execution step"
+      />
+    </div>
+    <div class="controls">
+      <div class="row" id="keys"></div>
+      <button id="speed">1×</button
+      ><label id="reg">REGISTER <strong></strong></label>
+    </div>
+  </section>
+  <section id="discover">
+    <small><b></b> COMPUTE LABS</small>
+    <div class="labs">
+      <a href="#slot"
+        ><span>01 / SOLANA MAINNET</span>
+        <h3>
+          <svg aria-hidden="true" viewBox="0 0 32 18">
+            <path
+              d="M1 3h9m4 0h16m-29 6h18m4 0h7M1 15h5m4 0h20"
+              stroke="currentColor"
+              stroke-width="2.4"
+              fill="none"
+            /></svg
+          >Slot Lab
+        </h3>
+        Execute signed transfers in parallel and restore the local VM.</a
+      >
+      <a href="#debug"
+        ><span>02 / TRACE ANALYSIS</span>
+        <h3>
+          <svg aria-hidden="true" viewBox="0 0 32 18">
+            <path
+              d="M1 10h7V4h6v10h6V7h10"
+              stroke="currentColor"
+              stroke-width="2.4"
+              fill="none"
+            /></svg
+          >Fault debugger
+        </h3>
+        Flip one bit and isolate the first divergent state by binary search.</a
+      >
+      <a href="#bench"
+        ><span>03 / PERFORMANCE</span>
+        <h3>
+          <svg aria-hidden="true" viewBox="0 0 32 18">
+            <path
+              d="M2 16v-4m5 4V8m5 8V2m5 14V6m5 10V4m5 12V1"
+              stroke="currentColor"
+              stroke-width="2.4"
+              fill="none"
+            /></svg
+          >Memory benchmark
+        </h3>
+        Measure the time and storage cost of reversing a million gates.</a
+      >
+    </div>
+    <div class="labs">
+      <a href="#circuit"
+        ><span>04 / DESIGN</span>
+        <h3>Circuit Lab</h3>
+        Build a reversible circuit and generate a zero-knowledge proof.</a
+      ><a href="#branches"
+        ><span>05 / BRANCH</span>
+        <h3>Fork execution</h3>
+        Change a register and trace the two outcomes side by side.</a
+      ><a href="#proof"
+        ><span>06 / VERIFY</span>
+        <h3>Execution receipts</h3>
+        Recompute a trace, verify its digest or publish a Solana memo.</a
+      >
+    </div>
+    <div id="searchHub">
+      <form class="search" id="travel">
+        <input
+          aria-label="Solana address, signature or slot"
+          placeholder="Wallet, mint, transaction or slot"
+          required
+          autocomplete="off"
+        /><button class="primary">Explore</button>
+      </form>
+      <div id="lookupStatus" role="status"></div>
+      <div class="examples">
+        Try <a id="exampleWallet" href="#wallet">a wallet</a
+        ><a id="exampleToken" href="#token">a token</a
+        ><a href="#slot/481840064">slot 481840064</a>
+      </div>
+      <small><b></b> EXPLORE MAINNET</small>
+      <div class="labs">
+        <a href="#wallet"
+          ><span>01 / REWIND</span>
+          <h3>Wallet history</h3>
+          Scrub through your balance history and revisit the tokens you held.</a
+        >
+        <a href="#whatif"
+          ><span>02 / SIMULATE</span>
+          <h3>Butterfly Effect</h3>
+          Compare a sale with holding longer or splitting the proceeds across
+          tokens.</a
+        >
+        <a href="#capsules"
+          ><span>03 / PRESERVE</span>
+          <h3>Time capsules</h3>
+          Save a snapshot today. Come back in a week, a month or a year.</a
+        >
+      </div>
+      <div class="labs">
+        <a href="#token"
+          ><span>04 / MARKET</span>
+          <h3>Token Replay</h3>
+          Follow the first transactions and pool openings.</a
+        ><a href="#dna"
+          ><span>05 / TRACE</span>
+          <h3>Transaction DNA</h3>
+          Inspect instruction order, balances and transaction fees.</a
+        ><a href="#market"
+          ><span>06 / MARKETPLACE</span>
+          <h3>Compute marketplace</h3>
+          Hire browser workers or earn SOL for verified tasks.</a
+        ><a href="#network"
+          ><span>07 / DISTRIBUTE</span>
+          <h3>Worker network</h3>
+          Split reversible computation across browsers.</a
+        ><a href="#slot"
+          ><span>08 / SCHEDULE</span>
+          <h3>Slot Lab</h3>
+          Run signed transfers in parallel workers.</a
+        >
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>Epoch Machine &nbsp; / &nbsp; 16-bit runtime</span
+    ><span>Local execution &nbsp; · &nbsp; Solana mainnet receipts</span>
+  </footer>
+  <script src="/room.js"></script>
+  <script src="art.js"></script>
+  <script src="engine.js"></script>
+  <script src="labs.js"></script>
+  <script src="consumer.js"></script>
+  <script src="workbench.js"></script>
+  <script src="runtime.js"></script>
+  <script src="network.js"></script>
+  <script src="market.js"></script>
+  <script src="main.js"></script>
+</html>
