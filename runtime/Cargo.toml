@@ -1,0 +1,15 @@
+[package]
+name="epoch-runtime"
+version="0.1.0"
+edition="2021"
+license="GPL-3.0-only"
+[dependencies]
+litesvm="=0.18.2"
+solana-transaction={version="4.3.0",features=["wincode"]}
+solana-account="4.3.0"
+solana-address="~2.7.0"
+serde_json="1"
+wincode="0.6.3"
+base64="0.22"
+[profile.dev]
+debug=0
