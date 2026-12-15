@@ -6,7 +6,7 @@ const ledger = require("./market.cjs"),
 const hash = (x) => createHash("sha256").update(x).digest("hex");
 module.exports = async function net(path, d, req, res) {
   const remote = !!d.token;
-  const auth = req.headers["x-epoch-room"];
+  const auth = require("./session.cjs").readRoom(req);
   if (
     !/^[a-f0-9]{64}$/.test(auth) ||
     (remote && !/^[a-f0-9]{64}\.[a-f0-9]{40}$/.test(d.token))

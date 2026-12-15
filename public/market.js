@@ -19,11 +19,10 @@ consumer.market = () => {
     last = "";
   const sol = (n) => Number((n / 1e9).toFixed(9)) + " SOL";
   const api = async (path, data = {}) => {
-    const r = await fetch("/net/" + path, {
+    const r = await roomFetch("/net/" + path, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Epoch-Room": localStorage.epochRoom,
       },
       body: JSON.stringify(data),
     });

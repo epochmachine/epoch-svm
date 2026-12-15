@@ -45,11 +45,10 @@ async function income(s) {
   } catch {}
 }
 async function api(path, data) {
-  const r = await fetch("/net/" + path, {
+  const r = await roomFetch("/net/" + path, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-Epoch-Room": localStorage.epochRoom,
     },
     body: JSON.stringify({ ...data, token }),
     keepalive: path === "leave",

@@ -31,7 +31,18 @@ module.exports = async (req, res) => {
     const d = req.body;
     if (!d || typeof d !== "object" || JSON.stringify(d).length > 12000)
       return fail(400, "Invalid body");
-    if (path.startsWith("/net/")) return await net(path, d, req, res);
+    if (path.startsWith("/net/")) {
+      if (
+        req.headers["x-epoch-client"] !== "1" ||
+        (req.headers["sec-fetch-site"] &&
+          req.headers["sec-fetch-site"] !== "same-origin")
+      )
+        return fail(403, "Same-origin client required");
+      const session = require("../session.cjs");
+      if (path === "/net/session") return session.bootstrap(req, res, d);
+      if (!session.readRoom(req)) return fail(401, "Worker session required");
+      return await net(path, d, req, res);
+    }
     if (path === "/rpc") {
       const { method, params, id } = d;
       if (
