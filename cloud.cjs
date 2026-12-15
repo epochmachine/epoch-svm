@@ -1,10 +1,11 @@
-const { get, put } = require("@vercel/blob"),
+const storage = require("@vercel/blob"),
   { gzipSync, gunzipSync } = require("node:zlib"),
   { createHash } = require("node:crypto");
 const ledger = require("./market.cjs"),
   dispatch = require("./dispatch.cjs");
 const hash = (x) => createHash("sha256").update(x).digest("hex");
-module.exports = async function net(path, d, req, res) {
+module.exports = async function net(path, d, req, res, store = storage) {
+  const { get, put } = store;
   const remote = !!d.token;
   const auth = require("./session.cjs").readRoom(req);
   if (
