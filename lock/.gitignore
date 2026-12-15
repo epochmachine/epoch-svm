@@ -1,0 +1,5 @@
+target/
+*.json
+/deploy.sh
+/upload.mjs
+/test_lock.py

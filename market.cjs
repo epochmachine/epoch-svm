@@ -299,6 +299,8 @@ UPDATE orders SET state='interrupted' WHERE state='running'`);
     return summary(id);
   }
   async function handle(path, d) {
+    if (path === "/net/market" && d.premium)
+      return require("./epoch.cjs").premium(history().orders, d);
     if (path === "/net/market") return history();
     if (path === "/net/prepare") return prepare(d);
     if (path === "/net/submit") {

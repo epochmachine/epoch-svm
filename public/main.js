@@ -471,3 +471,25 @@ async function publishDigest(btn, out, hash, current, done) {
     btn.disabled = false;
   }
 }
+
+;(() => {
+  const button = document.getElementById("copyMint");
+  const mint = document.getElementById("epochMint");
+  if (!button || !mint) return;
+  let timer;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(mint.textContent.trim());
+      button.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(mint);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Select";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { button.textContent = "Copy"; }, 1800);
+  });
+})();

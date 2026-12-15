@@ -9,6 +9,8 @@ module.exports = async (req, res) => {
       return fail(400, "Invalid route");
     url.searchParams.delete("ep");
     const path = "/" + ep;
+    if (path === "/api/epoch" && req.method === "GET")
+      return require("../epoch.cjs").serve(req, res);
     const r = {
       url: path + url.search,
       method: req.method,

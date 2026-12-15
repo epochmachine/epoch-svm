@@ -1426,3 +1426,17 @@ summary {
     width: 32px;
   }
 }
+
+.epoch-ca{margin-top:21px;display:flex;gap:10px;align-items:center;font:12px/1.5 c,monospace;width:fit-content;max-width:100%;border-top:1px solid var(--line);padding-top:13px}
+.epoch-ca strong{color:#ae3905}.epoch-ca a{min-width:0;overflow-wrap:anywhere;user-select:all}.epoch-ca a:hover{text-decoration:underline}
+#copyMint{padding:7px 9px;font:12px c,monospace;min-width:62px;justify-content:center}
+@media(max-width:480px){.epoch-ca{font-size:11px;gap:7px}.epoch-actions{gap:1px}.epoch-actions a{width:30px}.brand{font-size:16px;gap:5px}.brand svg{width:29px}}
+@media(max-width:370px){header .epoch-actions button{padding:8px 6px}.brand{font-size:14px}.epoch-actions a{width:26px}}
+.epSplit{display:grid;grid-template-columns:5fr 3fr 2fr;gap:4px;margin:24px 0;font-size:clamp(18px,3vw,38px);letter-spacing:-.045em}
+.epSplit div{border-top:9px solid var(--l);padding-top:12px;line-height:1.15}
+.epSplit div:nth-child(2){border-color:#20221d}
+.epSplit div:last-child{border-color:#a9aba0}
+.epSplit small{font-size:clamp(9px,1vw,13px);letter-spacing:0}
+.epSummary a,#epMessage a,#epOrders a{ text-decoration:underline}
+#epOrders button{display:inline-flex}
+@media(min-width:761px) and (max-width:1400px){header nav{gap:14px;overflow-x:auto;white-space:nowrap;min-width:0}header .brand{flex-shrink:0}}

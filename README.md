@@ -120,3 +120,24 @@ Deploy the prepared directory using the Vercel CLI. The CLI upload must include 
 [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Dependency notices](THIRD_PARTY.md)
 
 This repository starts with the source import of the existing application. Commit dates reflect the import and subsequent work. There is no reconstructed development history.
+
+## $EPOCH staking and premium replay
+
+[Flywheel dashboard](https://epochmachine.live/#flywheel) · [Solana mainnet program](https://explorer.solana.com/address/D6WPXTtyZqDdcDASCYTQzE5ZJaURjhhvtnf4udKWg5xW)
+
+The program in `lock/src/lib.rs` holds SPL tokens in wallet-specific vaults. Requesting withdrawal ends active stake immediately and starts a seven-day cooldown for the whole position. The program is upgradeable and has not been independently audited. The browser applies the replay limits. Staking does not pay yield.
+
+For a completed, paid sweep with up to two worker wallets, the browser recomputes the digest before offering an optional 0.01 SOL receipt. The transaction spends 0.005 SOL on a Raydium buyback, burns the quoted minimum, pays workers 0.003 SOL by task count and sends 0.002 SOL to the treasury. Excess tokens stay with the buyer. Network fees and possible account rent are extra. The dashboard checks matching receipts in the latest 20 marker transactions.
+
+### Reproduce the staking checks
+
+From the repository root with Node dependencies installed, Rust and cargo-build-sbf 3.1.10 available, run
+
+```sh
+(cd lock && cargo build-sbf --arch v3 --tools-version v1.57)
+shasum -a 256 lock/target/deploy/epoch_lock.so
+node lock/check/fixture.cjs | cargo run --locked --manifest-path lock/check/Cargo.toml
+npm test
+```
+
+The deployed binary's SHA-256 is `c1ebcf600589bf95bebd238a7033fe3bf83af3ca25ea64dfe3bae1d7f9c35d47`. The lifecycle test uses disposable local accounts in LiteSVM. It does not submit transactions.
