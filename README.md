@@ -1,0 +1,69 @@
+# Epoch Machine
+
+Replay a signed Solana transfer, restore the original accounts, and run it again. Compare the two executions down to the balances, fee and transaction metadata.
+
+[Live explorer](https://epochmachine.live/) · [Recorded slot 481840064](https://explorer.solana.com/block/481840064) · [Security boundaries](SECURITY.md)
+
+## Follow one transaction
+
+1. Inspect the first entry in [the eight recorded transfers](runtime/tasks.json). It includes the slot, transaction index, signature, wire bytes and account balances in lamports.
+2. The [coordinator](runtime/coordinator.cjs) groups transactions into waves. Concurrent reads can share a wave. Writes wait for earlier reads and writes to the same account.
+3. A [worker process](runtime/worker.cjs) passes each transfer to the [Rust executor](runtime/src/main.rs). LiteSVM verifies its signature. The executor checks the static account list and restores writable balances from the recording.
+4. The executor clones the VM, executes the transfer, then restores the clone. It checks that the signature has disappeared from VM history and that the original accounts match. It executes again and compares both runs.
+5. The coordinator compares the returned signature, fee and balances with the recording. Try changing a fee or a signature in a temporary fixture to see rejection in [the replay tests](test/core.test.cjs).
+
+Each worker starts with a separate historical snapshot. The scheduler measures parallel replay of supported transfers. It does not reproduce an entire validator bank or undo an on-chain transaction. The RPC is trusted for historical balances.
+
+## Run locally
+
+Use Node.js 24, npm, stable Rust with Cargo and rustup, a C toolchain, OpenSSL and a POSIX shell. The first build downloads locked dependencies and performs a local proof setup. No RPC key, wallet, or hosted database is needed for the tests.
+
+```sh
+git clone https://github.com/epochmachine/epoch-machine.git
+cd epoch-machine
+rustup target add wasm32-unknown-unknown
+sh scripts/check.sh
+npm start
+```
+
+Open [the offline viewer](http://127.0.0.1:8917/). It serves the browser tools and recorded replay. Live lookups, shared rooms and payouts require the hosted API. To inspect the replay without the UI, run this in a second shell.
+
+```sh
+curl -fsS -X POST -H 'Origin: http://127.0.0.1:8917' \
+  'http://127.0.0.1:8917/execute?source=recorded&workers=4'
+```
+
+Expect eight results with `ok: true`. Timing depends on hardware. Run `npm test` to repeat the checks without regenerating keys.
+
+## What else runs here?
+
+| Component | Implementation | Independent check |
+| --- | --- | --- |
+| Reversible gates | [JS reference](engine.cjs), [Rust/WASM sweep](runtime/sweep.rs) | [All 65,536 inputs round-trip and a WASM batch matches JS](test/core.test.cjs) |
+| Solana history | [Slot parsing](slot.cjs), [wallet and token lookups](chain.cjs) | Compare signatures and slot data with an independent RPC |
+| Browser compute | [Room persistence](cloud.cjs), [task dispatch and reverse checks](dispatch.cjs) | Inspect the worker values against the scalar reference |
+| SOL settlement | [Quote creation, signed message checks and reconciliation](market.cjs) | [Offline payment tests](test/payment.test.cjs) use ephemeral keys and mocked RPC responses |
+| Groth16 | [Circom circuit](runtime/circuit.circom), [proof UI](public/runtime.js) | [Change the public result bit and verify rejection](test/proof.test.cjs) |
+
+The proof circuit covers 28 public gate instructions on an 8-bit private input, two Poseidon commitments and a public output bit. It is separate from the 16-bit sweep and Solana replay. Setup uses local randomness. Keep the matching verification key for each proof. A fresh build produces a different key. This setup is for experimentation.
+
+## Hosting
+
+The Vercel entry point is [api/backend.js](api/backend.js). Configure a server-only `HELIUS_API_KEY` and attach private Vercel Blob storage with `BLOB_READ_WRITE_TOKEN`. Never put either credential in public files. Use Node 24 and a Linux x86-64 build host with musl-tools installed.
+
+```sh
+rustup target add wasm32-unknown-unknown x86_64-unknown-linux-musl
+npm ci --ignore-scripts
+npm run proofs
+npm run assets
+sh scripts/native.sh linux
+npm test
+```
+
+Deploy the prepared directory using the Vercel CLI. The CLI upload must include the executable at `runtime/epoch-runtime` and generated assets under `public/`. A bare Git import lacks these artifacts. Keep the build host and serverless CPU architecture aligned. Protect your RPC quota and enforce request limits before exposing a new instance.
+
+## Development
+
+[Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Dependency notices](THIRD_PARTY.md)
+
+This repository starts with the source import of the existing application. Commit dates reflect the import and subsequent work. There is no reconstructed development history.
