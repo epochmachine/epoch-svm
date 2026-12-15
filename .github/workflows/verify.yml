@@ -27,12 +27,15 @@ jobs:
           git rev-parse HEAD > evidence/commit.txt
           rustc -Vv > evidence/compiler.txt
           (cd evidence && sha256sum epoch-runtime replay.json tasks.json Cargo.lock commit.txt compiler.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: replay-linux-x64
           path: evidence/
           if-no-files-found: error
           retention-days: 30
+      - name: Compare live SVM responses with this build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node scripts/live-replay.cjs
   attest:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: verify
@@ -42,7 +45,7 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
           name: replay-linux-x64
           path: evidence

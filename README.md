@@ -6,6 +6,21 @@ Replay a signed Solana transfer, restore the original accounts, and run it again
 
 [Live explorer](https://epochmachine.live/) · [Recorded slot 481840064](https://explorer.solana.com/block/481840064) · [Security boundaries](SECURITY.md)
 
+## Check the live runtime
+
+[Open the SVM Runtime](https://epochmachine.live/#runtime) and select recorded slot **481840064**. Run it with one worker and then four. All eight transfers should match across eight serial rounds and two parallel rounds.
+
+Every main-branch push runs a [live comparison](scripts/live-replay.cjs) against a newly built Rust worker. The [GitHub Actions summary](https://github.com/epochmachine/epoch-machine-svm/actions/workflows/verify.yml) shows the matched transaction count for both configurations. The [previous verified build](https://github.com/epochmachine/epoch-machine-svm/actions/runs/49588270600) covers the offline suite and build provenance.
+
+After the local build, run these commands to reproduce the comparison. The second command sends two recorded replay requests to the public site. Neither requires a wallet.
+
+```sh
+node scripts/evidence.cjs
+node scripts/live-replay.cjs
+```
+
+The comparison checks transaction indexes, signatures, fees, compute units and resulting balances. It ignores wall-clock timings and completion order. It does not establish deployed binary identity, real payment delivery, or safety for every slot.
+
 ## Review the implementation
 
 The [verification workflow](.github/workflows/verify.yml) builds the native runtime and circuit, runs the [test suite](test) without a wallet or credentials, then audits the Node dependencies. Review the [server packages](package.json), [proof packages](runtime/package.json) and [Rust dependencies](runtime/Cargo.toml) directly.
