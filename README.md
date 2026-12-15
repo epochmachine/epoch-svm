@@ -1,8 +1,16 @@
 # Epoch Machine
 
+[![Build and verification](https://github.com/epochmachine/epoch-machine/actions/workflows/verify.yml/badge.svg)](https://github.com/epochmachine/epoch-machine/actions/workflows/verify.yml)
+
 Replay a signed Solana transfer, restore the original accounts, and run it again. Compare the two executions down to the balances, fee and transaction metadata.
 
 [Live explorer](https://epochmachine.live/) · [Recorded slot 481840064](https://explorer.solana.com/block/481840064) · [Security boundaries](SECURITY.md)
+
+## Review the implementation
+
+The [verification workflow](.github/workflows/verify.yml) builds the native runtime and circuit, runs the [test suite](test) without a wallet or credentials, then audits the Node dependencies. Review the [server packages](package.json), [proof packages](runtime/package.json) and [Rust dependencies](runtime/Cargo.toml) directly.
+
+The [room tests](test/session.test.cjs) check origin enforcement, credential migration and rejection of forged worker output. The [RPC tests](test/rpc.test.cjs) cover missing configuration and endpoint integrity. See [security boundaries](SECURITY.md) before using real funds.
 
 ## Follow one transaction
 
