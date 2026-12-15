@@ -1,3 +1,4 @@
+const metadata = require("./metadata.cjs");
 const endpoint = require("./rpc.cjs");
 const valid = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/,
   sol = "So11111111111111111111111111111111111111112";
@@ -233,7 +234,7 @@ async function market(id) {
     .sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
   return p
     ? {
-        symbol: p.baseToken.symbol,
+        symbol: metadata.label(p.baseToken.symbol, 32),
         price: Number(p.priceUsd),
         pool: p.pairAddress,
         dex: p.dexId,
@@ -331,12 +332,7 @@ async function api(req, res) {
               addr,
               final,
             ]).catch(() => ({ value: [] }));
-            return {
-              name: a.content?.metadata?.name,
-              symbol: a.content?.metadata?.symbol,
-              dec: a.token_info?.decimals,
-              largest: largest.value.slice(0, 10),
-            };
+            return metadata.token(a, largest);
           }
           default:
             throw Error();
