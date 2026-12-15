@@ -3,7 +3,7 @@ function worker() {
   return { close() {}, run: require("./worker.cjs") };
 }
 async function readBlock(slot) {
-  let response = await fetch(require("../rpc.cjs"), {
+  let response = await fetch(require("../rpc.cjs")(), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
         JSON.stringify(d).length > 2048
       )
         return fail(400, "Unsupported request");
-      const result = await fetch(require("../rpc.cjs"), {
+      const result = await fetch(require("../rpc.cjs")(), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ method, params, id, jsonrpc: "2.0" }),

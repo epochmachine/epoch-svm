@@ -36,7 +36,7 @@ function pack(text, slot) {
 }
 let cache, pending;
 async function rpc(method, params) {
-  let response = await fetch(require("./rpc.cjs"), {
+  let response = await fetch(require("./rpc.cjs")(), {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ id: 1, jsonrpc: "2.0", method, params }),

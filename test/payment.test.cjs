@@ -1,3 +1,4 @@
+process.env.HELIUS_API_KEY = "offline-fixture";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { Keypair, Transaction, SystemInstruction } = require("solana-legacy");

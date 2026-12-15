@@ -16,7 +16,7 @@ async function cached(k, fn, ttl = 45000) {
   }
 }
 async function rpc(method, params) {
-  let response = await fetch(endpoint, {
+  let response = await fetch(endpoint(), {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ id: 1, jsonrpc: "2.0", method, params }),

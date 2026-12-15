@@ -22,7 +22,10 @@ fn main() {
     for (i, key) in keys.iter().enumerate() {
         let row = &task["accounts"][i];
         assert_eq!(key.to_string(), row[0]);
-        let write = tx.message.is_maybe_writable(i, None);
+        let write = tx.message.is_maybe_writable_with_reserved_addresses(
+            i,
+            None::<&std::collections::HashSet<solana_address::Address>>,
+        );
         assert_eq!(write, row[1] == 1);
         if write {
             let lamports = row[2].as_str().unwrap().parse().unwrap();

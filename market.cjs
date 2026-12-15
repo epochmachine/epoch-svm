@@ -121,7 +121,7 @@ UPDATE orders SET state='interrupted' WHERE state='running'`);
     );
   }
   const rpc = async (method, params = []) => {
-    const r = await fetch(require("./rpc.cjs"), {
+    const r = await fetch(require("./rpc.cjs")(), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
