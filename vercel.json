@@ -1,0 +1,25 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/backend.js": { "includeFiles": "runtime/**", "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/join", "destination": "/join.html" },
+    { "source": "/sample", "destination": "/sample.json" },
+    { "source": "/api/:kind", "destination": "/api/backend?ep=api/:kind" },
+    { "source": "/net/:kind", "destination": "/api/backend?ep=net/:kind" },
+    { "source": "/slot/:id", "destination": "/api/backend?ep=slot/:id" },
+    { "source": "/slot", "destination": "/api/backend?ep=slot" },
+    { "source": "/execute", "destination": "/api/backend?ep=execute" },
+    { "source": "/rpc", "destination": "/api/backend?ep=rpc" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
