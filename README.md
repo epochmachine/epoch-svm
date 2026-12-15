@@ -1,6 +1,6 @@
 # Epoch Machine
 
-[![Build and verification](https://github.com/epochmachine/epoch-machine/actions/workflows/verify.yml/badge.svg)](https://github.com/epochmachine/epoch-machine/actions/workflows/verify.yml)
+[![Build and verification](https://github.com/epochmachine/epoch-machine-core/actions/workflows/verify.yml/badge.svg)](https://github.com/epochmachine/epoch-machine-core/actions/workflows/verify.yml)
 
 Replay a signed Solana transfer, restore the original accounts, and run it again. Compare the two executions down to the balances, fee and transaction metadata.
 
@@ -27,8 +27,8 @@ Each worker starts with a separate historical snapshot. The scheduler measures p
 Use Node.js 24, npm, stable Rust with Cargo and rustup, a C toolchain, OpenSSL and a POSIX shell. The first build downloads locked dependencies and performs a local proof setup. No RPC key, wallet, or hosted database is needed for the tests.
 
 ```sh
-git clone https://github.com/epochmachine/epoch-machine.git
-cd epoch-machine
+git clone https://github.com/epochmachine/epoch-machine-core.git
+cd epoch-machine-core
 rustup target add wasm32-unknown-unknown
 sh scripts/check.sh
 npm start
