@@ -6,6 +6,22 @@ Replay a signed Solana transfer, restore the original accounts, and run it again
 
 [Live explorer](https://epochmachine.live/) · [Recorded slot 481840064](https://explorer.solana.com/block/481840064) · [Security boundaries](SECURITY.md)
 
+[![Solana mainnet receipt](https://github.com/epochmachine/epoch-runtime/actions/workflows/mainnet.yml/badge.svg)](https://github.com/epochmachine/epoch-runtime/actions/workflows/mainnet.yml)
+
+## Verify the eight transfers without trusting the website
+
+The [published replay receipt](evidence/slot-481840064.json) covers eight selected transfers from [finalized slot 481840064](https://explorer.solana.com/block/481840064). Check it with Node 24 alone. No installation of project dependencies, API key, wallet or Epoch server is required.
+
+```sh
+git clone https://github.com/epochmachine/epoch-runtime.git
+cd epoch-runtime
+node scripts/mainnet-check.cjs
+```
+
+The [standalone checker](scripts/mainnet-check.cjs) reads the block from Solana's public mainnet RPC twice, once as decoded JSON and once as base64. It checks the pinned block hash, wire bytes, transaction indexes, account keys, signatures, pre- and post-balances, fees and compute units. A missing or rate-limited response fails the check. Both reads rely on the same upstream provider.
+
+The [build workflow](.github/workflows/verify.yml) recreates the receipt from Rust in serial and parallel and requires a byte-for-byte match. The [mainnet workflow](.github/workflows/mainnet.yml) checks the published values against chain data. [Test results and build provenance](https://github.com/epochmachine/epoch-runtime/actions/runs/49589558839) are public. These checks cover the selected transactions only. They do not verify the whole block, prove deployment identity or constitute an external audit.
+
 ## Check the live runtime
 
 [Open the SVM Runtime](https://epochmachine.live/#runtime) and select recorded slot **481840064**. Run it with one worker and then four. All eight transfers should match across eight serial rounds and two parallel rounds.

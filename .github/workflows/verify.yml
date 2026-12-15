@@ -22,11 +22,11 @@ jobs:
       - name: Compare single and four-worker execution
         run: |
           node scripts/evidence.cjs
-          mkdir evidence
+          cmp replay.json evidence/slot-481840064.json
           cp runtime/epoch-runtime replay.json runtime/tasks.json runtime/Cargo.lock evidence/
           git rev-parse HEAD > evidence/commit.txt
           rustc -Vv > evidence/compiler.txt
-          (cd evidence && sha256sum epoch-runtime replay.json tasks.json Cargo.lock commit.txt compiler.txt > SHA256SUMS)
+          (cd evidence && sha256sum slot-481840064.json epoch-runtime replay.json tasks.json Cargo.lock commit.txt compiler.txt > SHA256SUMS)
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: replay-linux-x64
