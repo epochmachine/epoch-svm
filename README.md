@@ -1,6 +1,6 @@
 # Epoch Machine
 
-[![Build and verification](https://github.com/epochmachine/epoch-machine-svm/actions/workflows/verify.yml/badge.svg)](https://github.com/epochmachine/epoch-machine-svm/actions/workflows/verify.yml)
+[![Build and verification](https://github.com/epochmachine/epoch-runtime/actions/workflows/verify.yml/badge.svg)](https://github.com/epochmachine/epoch-runtime/actions/workflows/verify.yml)
 
 Replay a signed Solana transfer, restore the original accounts, and run it again. Compare the two executions down to the balances, fee and transaction metadata.
 
@@ -10,7 +10,7 @@ Replay a signed Solana transfer, restore the original accounts, and run it again
 
 [Open the SVM Runtime](https://epochmachine.live/#runtime) and select recorded slot **481840064**. Run it with one worker and then four. All eight transfers should match across eight serial rounds and two parallel rounds.
 
-Every main-branch push runs a [live comparison](scripts/live-replay.cjs) against a newly built Rust worker. The [GitHub Actions summary](https://github.com/epochmachine/epoch-machine-svm/actions/workflows/verify.yml) shows the matched transaction count for both configurations. The [previous verified build](https://github.com/epochmachine/epoch-machine-svm/actions/runs/49588270600) covers the offline suite and build provenance.
+Every main-branch push runs a [live comparison](scripts/live-replay.cjs) against a newly built Rust worker. The [GitHub Actions summary](https://github.com/epochmachine/epoch-runtime/actions/workflows/verify.yml) shows the matched transaction count for both configurations. The [previous verified build](https://github.com/epochmachine/epoch-runtime/actions/runs/49588270600) covers the offline suite and build provenance.
 
 After the local build, run these commands to reproduce the comparison. The second command sends two recorded replay requests to the public site. Neither requires a wallet.
 
@@ -31,10 +31,10 @@ The [room tests](test/session.test.cjs) check origin enforcement, credential mig
 
 The [Rust source](runtime/src/main.rs) is compiled from the [locked dependency graph](runtime/Cargo.lock) on Ubuntu. The [workflow](.github/workflows/verify.yml) runs the tests against that exact executable. The [evidence script](scripts/evidence.cjs) then compares the transaction signatures, post-balances, fees and compute units from one and four workers.
 
-Download the **replay-linux-x64** artifact from a successful main-branch push in [Actions](https://github.com/epochmachine/epoch-machine-svm/actions/workflows/verify.yml). Unzip it and run these checks from the extracted directory with GitHub CLI and GNU coreutils.
+Download the **replay-linux-x64** artifact from a successful main-branch push in [Actions](https://github.com/epochmachine/epoch-runtime/actions/workflows/verify.yml). Unzip it and run these checks from the extracted directory with GitHub CLI and GNU coreutils.
 
 ```sh
-gh attestation verify SHA256SUMS --repo epochmachine/epoch-machine-svm --source-ref refs/heads/main
+gh attestation verify SHA256SUMS --repo epochmachine/epoch-runtime --source-ref refs/heads/main
 sha256sum -c SHA256SUMS
 cat commit.txt
 ```
@@ -56,8 +56,8 @@ Each worker starts with a separate historical snapshot. The scheduler measures p
 Use Node.js 24, npm, stable Rust with Cargo and rustup, a C toolchain, OpenSSL and a POSIX shell. The first build downloads locked dependencies and performs a local proof setup. No RPC key, wallet, or hosted database is needed for the tests.
 
 ```sh
-git clone https://github.com/epochmachine/epoch-machine-svm.git
-cd epoch-machine-svm
+git clone https://github.com/epochmachine/epoch-runtime.git
+cd epoch-runtime
 rustup target add wasm32-unknown-unknown
 sh scripts/check.sh
 npm start
