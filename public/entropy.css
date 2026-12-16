@@ -1,0 +1,137 @@
+#entropyLab {
+  margin-top: 22px;
+}
+#entropyLab .enControls,
+#entropyLab .enLine,
+#entropyLab .enLegend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#entropyLab .enLine {
+  justify-content: space-between;
+}
+#entropyLab .enControls {
+  align-items: end;
+  margin: 24px 0;
+}
+#entropyLab label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+#entropyLab input[type="number"],
+#entropyLab select {
+  width: 136px;
+}
+#entropyLab .enGrid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  border-block: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+#entropyLab section {
+  padding: 22px 0;
+  min-width: 0;
+}
+#entropyLab section + section {
+  margin-left: 28px;
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+#entropyLab h3 {
+  margin: 6px 0;
+}
+#entropyLab canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+#enChart {
+  height: 190px;
+  background: linear-gradient(#8888, #8888)
+    calc(28px + (100% - 35px) * var(--at)) center / 1px 160px no-repeat;
+}
+#enMap {
+  height: 275px;
+}
+#enSeek {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--l);
+}
+#entropyLab .enLegend {
+  font-size: 12px;
+  margin: 15px 0;
+}
+#entropyLab .enLegend span:before {
+  content: "";
+  display: inline-block;
+  background: #252520;
+  width: 18px;
+  height: 3px;
+  margin: 0 6px 3px 0;
+}
+#entropyLab .enLegend span:first-child:before,
+#enFlips button[aria-pressed="true"] {
+  background: var(--l);
+  color: white;
+}
+#enFlips {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin: 12px 0;
+}
+#enFlips button {
+  padding: 8px 0;
+  font-size: 12px;
+  min-width: 0;
+}
+#enValues code {
+  display: block;
+  font: clamp(17px, 1.6vw, 23px) monospace;
+  letter-spacing: 2px;
+  margin: 4px 0 12px;
+}
+#enValues em {
+  color: var(--l);
+  font-style: normal;
+}
+#enScale,
+#enRecovery,
+#enRead {
+  font-size: 12px;
+}
+#enScale:before {
+  content: "";
+  display: inline-block;
+  width: 80px;
+  height: 10px;
+  background: linear-gradient(90deg, #efeee7, #f89359, #ae3506);
+  margin-right: 10px;
+}
+#entropyLab .hint {
+  line-height: 1.5;
+}
+@media (max-width: 850px) {
+  #entropyLab .enGrid {
+    display: block;
+  }
+  #entropyLab section + section {
+    margin: 0;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  #entropyLab .enControls {
+    gap: 10px;
+  }
+  #entropyLab .mono {
+    font-size: 12px;
+  }
+}
+.quick {
+  flex-wrap: wrap;
+}

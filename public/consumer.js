@@ -131,6 +131,11 @@ function directory() {
         "Share CPU time and verify reversible batches.",
       ],
       [
+        "entropy",
+        "Compute Entropy Lab",
+        "Flip one input bit, map its influence and verify recovery.",
+      ],
+      [
         "circuit",
         "Circuit Lab",
         "Design an 8-bit circuit and verify all 256 inputs.",
