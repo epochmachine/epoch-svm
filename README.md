@@ -141,3 +141,9 @@ npm test
 ```
 
 The deployed binary's SHA-256 is `c1ebcf600589bf95bebd238a7033fe3bf83af3ca25ea64dfe3bae1d7f9c35d47`. The lifecycle test uses disposable local accounts in LiteSVM. It does not submit transactions.
+
+### [Parallel Universe Lab](https://epochmachine.live/#universes)
+
+Run 16, 64 or 256 reversible paths in browser workers. Each path starts with the same 16-bit input and seed. At checkpoint i (one-based), a set decision bit toggles register i−1. Path zero leaves every register unchanged at the forks. Inspect checkpoint differences, then export a single sweep and re-import it to recompute all paths and the SHA-256 digest. A receipt is reproducible local evidence, not a signature or an on-chain proof.
+
+Observer runs one sweep. The optional Phantom stake lookup sets local batch limits of 4, 12 or 24 sweeps for Operator, Architect or Validator. These are browser UI limits, not server-enforced quotas. Seeds increment modulo 65536. No paid jobs or wallet transactions are submitted.
